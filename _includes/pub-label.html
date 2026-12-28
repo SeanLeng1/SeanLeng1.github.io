@@ -1,0 +1,7 @@
+{%- comment -%}
+  Where a paper appeared, as a coloured tag: blue for a conference, green for a
+  journal, clear glass for a preprint. The name comes from abbr in papers.bib.
+{%- endcomment -%}
+{%- assign venue_kind = 'preprint' -%}
+{%- if entry.booktitle -%}{%- assign venue_kind = 'conference' -%}{%- elsif entry.journal -%}{%- assign venue_kind = 'journal' -%}{%- endif -%}
+<p class="venue venue--{{ venue_kind }}"><strong>{{ entry.abbr | default: "Preprint" }}</strong> <span>{{ entry.year }}</span></p>

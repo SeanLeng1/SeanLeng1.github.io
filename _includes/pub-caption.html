@@ -1,0 +1,4 @@
+{% include pub-label.html %}
+<h3>{% if paper_link %}<a href="{{ paper_link }}" target="_blank" rel="noopener" data-open>{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</h3>
+<p class="card__authors">{% include pub-authors.html limit=3 %}</p>
+{% include pub-actions.html %}

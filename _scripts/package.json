@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mupdf": "^1.26.0",
+    "sharp": "^0.34.0"
+  }
+}

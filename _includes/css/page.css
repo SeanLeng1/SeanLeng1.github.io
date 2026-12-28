@@ -1,0 +1,1244 @@
+/* The first screen, the panels, and the paper cards. */
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  width: var(--measure);
+  margin-inline: auto;
+  padding-block: 96px clamp(24px, 4vw, 56px);
+}
+
+.page > * {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  padding: var(--p-window);
+  border-radius: var(--r-window);
+}
+
+.panel > h2 {
+  margin-bottom: 18px;
+}
+
+.column {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* ---- first screen ---- */
+
+.hero {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* where visitors come from: a glass marble in the free corner of the introduction */
+.globe {
+  position: absolute;
+  top: calc(var(--p-window) - 16px);
+  right: var(--p-window);
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  box-shadow: 0 22px 30px -16px rgba(12, 44, 130, 0.55);
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.3s;
+}
+
+.globe.is-on {
+  opacity: 1;
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  padding: 7px 13px 8px;
+  border-radius: 999px;
+  background: rgba(11, 26, 56, 0.86);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s;
+}
+
+.tip.is-on {
+  opacity: 1;
+}
+
+/* ---- introduction ---- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.intro__who {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.intro__who img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  corner-shape: superellipse(1.25);
+  object-fit: cover;
+  box-shadow: 0 0 0 3px #fff, 0 12px 24px -10px rgba(12, 44, 130, 0.6);
+}
+
+.intro h1,
+.list-head h1 {
+  font-size: clamp(34px, 3.5vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+}
+
+.intro__who p {
+  margin-top: 6px;
+  font-size: 17.5px;
+  line-height: 1.35;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+@media (min-width: 621px) {
+  .intro__who {
+    padding-right: 148px;
+  }
+}
+
+.intro__text {
+  font-size: 17.5px;
+  line-height: 1.58;
+}
+
+.intro__text p + p {
+  margin-top: 0.8em;
+}
+
+.intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 8px;
+  margin-top: auto;
+}
+
+.links {
+  display: contents;
+}
+
+.intro .btn {
+  height: 44px;
+}
+
+/* one pill, two jobs: write, or copy */
+.mail {
+  display: flex;
+  gap: 2px;
+}
+
+.mail [data-mail] {
+  padding: 0 16px 1px 19px;
+  border-radius: 22px 8px 8px 22px;
+  font-size: 16px;
+}
+
+.mail .copy {
+  width: 48px;
+  padding: 0 4px 0 0;
+  border-radius: 8px 22px 22px 8px;
+}
+
+.mail .btn:active {
+  transform: scale(0.97, 0.93);
+}
+
+.copy__sheet {
+  transition: opacity 0.16s, transform 0.24s var(--out);
+  transform-origin: 50% 50%;
+}
+
+.copy__tick {
+  stroke-width: 2.2;
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+
+.copy.is-done .copy__sheet {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.copy.is-done .copy__tick {
+  stroke-dashoffset: 0;
+  transition-delay: 0.08s;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  }
+
+  .hero > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .page > .panel--wide {
+    grid-column: span 7;
+  }
+
+  .page > .panel--narrow {
+    grid-column: span 5;
+  }
+
+  .column {
+    grid-template-rows: auto 1fr;
+  }
+
+  /* rows share out whatever height the neighbour adds, so no panel ends in a gap */
+  .panel--wide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel--wide .cv {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .panel--wide li:not(:last-child) {
+    flex: 1;
+  }
+
+  /* a half whose other half has no content takes the whole row */
+  .page > .panel--wide:not(:has(+ .panel--narrow)),
+  .page > :not(.panel--wide) + .panel--narrow {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- news: the list scrolls in its panel ---- */
+
+.news-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 0;
+}
+
+.news-panel > h2 {
+  margin-bottom: 12px;
+}
+
+.news {
+  /* as tall as the introduction beside it, not as the list */
+  flex: 1 1 0;
+  min-height: 240px;
+  margin-right: -16px;
+  padding: 0 16px 26px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 74, 170, 0.32) transparent;
+  /* the cut-off edges fade while there is more that way */
+  mask-image: linear-gradient(transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-end, 64px)), transparent);
+}
+
+.news.at-end {
+  --fade-end: 0px;
+}
+
+.news.is-moved {
+  --fade-top: 34px;
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.news li + li {
+  margin-top: 13px;
+}
+
+.news time {
+  font-size: 15px;
+  line-height: 25.6px;
+  color: var(--soft);
+}
+
+/* ---- a shelf: heading and cards straight on the picture ---- */
+
+.shelf {
+  padding-top: clamp(28px, 4vw, 52px);
+}
+
+.shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 0 6px 18px;
+}
+
+.shelf h2 {
+  font-size: clamp(25px, 2.4vw, 31px);
+  letter-spacing: -0.012em;
+}
+
+/* ---- the rack: three covers in the column, the others wait behind them ----
+   A plain list that scrolls sideways, as wide as the window so that a cover on its way
+   in or out is not cut off. motion.js moves the covers. */
+
+.rack {
+  position: relative;
+}
+
+.rack .bibliography {
+  --side: max(var(--gutter), (100vw - var(--measure)) / 2);
+  --seen: 3;
+
+  display: flex;
+  gap: clamp(14px, 1.8vw, 26px);
+  margin: -34px calc(50% - 50vw) -48px;
+  padding: 34px var(--side) 62px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--side);
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.rack .bibliography::-webkit-scrollbar {
+  display: none;
+}
+
+.rack .bibliography > li {
+  position: relative;
+  flex: none;
+  width: calc((100% - (var(--seen) - 1) * clamp(14px, 1.8vw, 26px)) / var(--seen));
+}
+
+@media (max-width: 900px) {
+  .rack .bibliography {
+    --seen: 2;
+  }
+}
+
+@media (hover: none) {
+  .rack .bibliography {
+    scroll-snap-type: x mandatory;
+  }
+
+  .rack .bibliography > li {
+    scroll-snap-align: start;
+  }
+}
+
+.rack .bibliography.is-held {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.rack .is-held .card {
+  pointer-events: none;
+}
+
+/* ---- papers ---- */
+
+.bibliography > li {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 18px;
+  border-radius: 28px;
+}
+
+/* the deeper shadow is always there; pointing at the card only shows it */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow: 0 26px 48px -26px rgba(12, 44, 130, 0.55);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.card > :not(.pane, .card__figure, .card__page) {
+  margin-inline: 8px;
+}
+
+.card__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0; /* the frame keeps its shape whatever it holds */
+  aspect-ratio: 16 / 10;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  overflow: clip;
+  box-shadow: inset 0 0 0 1px rgba(12, 44, 130, 0.07);
+}
+
+/* says that the card opens; a click on it lands on the card's own link */
+.card .card__open {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.25), 0 6px 14px -6px rgba(12, 44, 130, 0.5), inset 0 1px 1px #fff;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition: opacity 0.3s, transform 0.5s var(--out);
+}
+
+/* Under a finger the card itself does nothing, so that scrolling never opens a paper by
+   accident: this button and the title do. */
+@media (hover: none) {
+  .card .card__open {
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .card__open::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .card__open:active {
+    background: var(--drop);
+    color: #fff;
+  }
+
+  .card h3 a {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card h3 a::after {
+    content: none !important;
+  }
+}
+
+.card__open svg {
+  width: 18px;
+  height: 18px;
+}
+
+.card__figure img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 6px;
+  transition: transform 0.5s var(--out);
+}
+
+.card__figure span,
+.card__page span,
+.paper__sleeve > span {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 600;
+  color: rgba(31, 86, 230, 0.4);
+}
+
+/* where it appeared: a tag of coloured glass, set across the lower edge of the cover */
+.venue {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: fit-content;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: var(--drop);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 3.5px rgba(12, 44, 130, 0.14), 0 14px 20px -9px rgba(20, 73, 209, 0.75), inset 0 -6px 9px -4px rgba(150, 205, 255, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  color: #fff;
+  font-size: 15.5px;
+  line-height: 35px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgba(8, 40, 140, 0.4);
+}
+
+.venue strong {
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: 0.005em;
+}
+
+.venue--journal {
+  background: linear-gradient(#1b9c92, #08746e 46%, #0b7f78);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 3.5px rgba(12, 44, 130, 0.14), 0 14px 20px -9px rgba(6, 104, 98, 0.75), inset 0 -6px 9px -4px rgba(160, 240, 226, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 1px rgba(2, 62, 58, 0.4);
+}
+
+.venue--preprint {
+  background: linear-gradient(#f3f8ff, #d7e5fe);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 3.5px rgba(12, 44, 130, 0.16), 0 14px 20px -10px rgba(12, 44, 130, 0.55), inset 0 -5px 8px -4px rgba(36, 96, 226, 0.3);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.card .venue {
+  margin-top: -37px; /* half on the cover, half below it */
+}
+
+.card h3 {
+  margin: 13px 0 7px;
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the title is the link; its hit area is the card */
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+.card h3 a:focus-visible {
+  outline: 0;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.card__authors {
+  margin-bottom: 12px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.card__authors span,
+.card__authors strong {
+  white-space: nowrap;
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.pub-actions a {
+  position: relative; /* above the card's own link */
+  z-index: 1;
+  display: block;
+  padding: 6px 13px 7px;
+  border-radius: 999px;
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.22), 0 1px 1.5px rgba(12, 44, 130, 0.12), inset 0 -3px 5px -2px rgba(36, 96, 226, 0.16);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 0.16s, transform 0.4s var(--spring);
+}
+
+.pub-actions a:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) {
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .card__open {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pub-actions a:hover {
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* On the publications page the card holds the paper's own first page, standing
+   in a tray. Pointing at it slides the page up to show the rest. */
+
+.card__page {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  min-height: 0; /* the frame keeps its shape whatever it holds */
+  aspect-ratio: 1 / 0.92;
+  margin-bottom: 16px;
+  padding: 24px 24px 0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(36, 96, 236, 0.2), rgba(110, 214, 214, 0.26));
+  overflow: clip;
+  box-shadow: inset 0 2px 8px rgba(12, 44, 130, 0.12), inset 0 0 0 1px rgba(12, 44, 130, 0.06);
+}
+
+.card__page img {
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1.3;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+  object-fit: cover;
+  object-position: 50% 0;
+  box-shadow: 0 0 0 1px rgba(22, 46, 104, 0.08), 0 16px 34px -10px rgba(22, 46, 104, 0.34);
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* the figure, for as long as there is no picture of the page */
+.card__page .is-figure {
+  object-fit: contain;
+  object-position: top;
+}
+
+.card__page span {
+  place-self: center;
+}
+
+/* ---- experience ---- */
+
+.cv li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 2px 15px;
+}
+
+.cv li:not(:last-child) {
+  padding-bottom: 20px;
+}
+
+.cv__logo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.16), 0 6px 12px -6px rgba(12, 44, 130, 0.42);
+}
+
+.cv__logo:empty {
+  visibility: hidden;
+}
+
+.cv__logo img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+/* the thread from one place to the next; it is drawn as you scroll past */
+.cv--line li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  width: 2px;
+  background: linear-gradient(rgba(36, 96, 236, 0.45), rgba(36, 96, 236, 0.2));
+  transform-origin: 50% 0;
+}
+
+/* current: the logo wears a live ring */
+.cv--line .is-now .cv__logo {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--live), 0 6px 14px -2px rgba(240, 83, 45, 0.45);
+}
+
+.cv__text {
+  line-height: 1.4;
+}
+
+.cv__text div {
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+.cv__date {
+  font-size: 14.5px;
+  line-height: 23px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.cv--plain li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cv--plain li:not(:last-child) {
+  padding-bottom: 9px;
+}
+
+.cv--plain .cv__logo {
+  display: none;
+}
+
+/* ---- publications page ---- */
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 6px 0;
+}
+
+/* All years are one wall of small covers, newest first, with the year on every cover.
+   A single year is shown larger. */
+
+.archive {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 4px;
+}
+
+.archive .year:not([hidden]),
+.archive ol.bibliography {
+  display: contents;
+}
+
+.archive h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  filter: none;
+}
+
+@media (min-width: 720px) {
+  .archive {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .archive[data-view="year"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .archive {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .archive[data-view="year"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.archive[data-view="all"] .card {
+  padding: 11px 11px 15px;
+  border-radius: 24px;
+}
+
+.archive[data-view="all"] .card__page {
+  margin-bottom: 13px;
+  padding: 16px 16px 0;
+}
+
+.archive[data-view="all"] .card h3 {
+  font-size: 16px;
+}
+
+.archive[data-view="all"] .card__authors {
+  font-size: 14px;
+}
+
+.archive[data-view="all"] .venue {
+  height: 30px;
+  margin-top: -31px;
+  padding-inline: 11px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 29px;
+}
+
+.archive[data-view="all"] .venue strong {
+  font-size: 16px;
+}
+
+.archive[data-view="all"] .pub-actions a {
+  padding: 5px 11px 6px;
+  font-size: 13.5px;
+}
+
+.year[hidden],
+.years[hidden] {
+  display: none;
+}
+
+.years {
+  position: relative;
+  display: flex;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.years button,
+.years__ink span {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  min-width: 60px;
+  height: 38px;
+  padding: 0 15px 1px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 37px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.years::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: var(--l);
+  right: var(--r);
+  border-radius: 999px;
+  background: var(--drop);
+  box-shadow: 0 0 0 0.5px rgba(8, 40, 140, 0.5), 0 10px 18px -8px rgba(20, 73, 209, 0.8), inset 0 -6px 9px -4px rgba(150, 205, 255, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+/* The drop's front edge leaves first and its back edge catches up; the white copy of
+   the labels is cut to the same two edges. */
+@property --l {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.years.to-right {
+  transition: --l 0.5s var(--move), --r 0.27s var(--move);
+}
+
+.years.to-left {
+  transition: --l 0.27s var(--move), --r 0.5s var(--move);
+}
+
+.years__ink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  padding: 5px;
+  color: #fff;
+  clip-path: inset(5px var(--r) 5px var(--l) round 999px);
+  pointer-events: none;
+}
+
+/* ---- small screens ---- */
+
+@media (max-width: 899px) {
+  :root {
+    --gap: 14px;
+    --r-window: 28px;
+  }
+
+  .page {
+    padding-top: 84px;
+  }
+
+  .intro__text {
+    font-size: 16.5px;
+  }
+
+  .news {
+    flex: none;
+    height: 264px;
+  }
+}
+
+/* ---- phones ----
+   Not the desk page made narrow: the bar is at the foot, the news and the papers are
+   swiped sideways, the links are round keys, the wall has two covers to a row. */
+
+@media (max-width: 620px) {
+  :root {
+    --gutter: 16px;
+    --gap: 18px;
+    --p-window: 24px;
+    --r-window: 32px;
+  }
+
+  .page {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(98px + var(--foot));
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+  }
+
+  .intro__who,
+  .intro__links {
+    display: contents;
+  }
+
+  .intro__who img {
+    width: 84px;
+    height: 84px;
+    border-radius: 26px;
+  }
+
+  .intro__who > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: 20px;
+  }
+
+  .intro h1 {
+    font-size: 42px;
+  }
+
+  .intro__who p {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+
+  .globe {
+    position: static;
+    grid-row: 1;
+    grid-column: 2;
+    width: 92px;
+    height: 92px;
+    margin-top: -4px;
+  }
+
+  .intro__text {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin-top: 18px;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+
+  .mail {
+    grid-row: 4;
+    grid-column: 1 / -1;
+    margin-top: 24px;
+  }
+
+  .intro .mail .btn {
+    height: 52px;
+  }
+
+  .mail [data-mail] {
+    flex: 1;
+    border-radius: 26px 9px 9px 26px;
+    font-size: 17px;
+  }
+
+  .mail .copy {
+    width: 58px;
+    border-radius: 9px 26px 26px 9px;
+  }
+
+  .links {
+    display: flex;
+    grid-row: 5;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+
+  .links .btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+  }
+
+  .links .btn .logo {
+    width: 22px;
+    height: 22px;
+  }
+
+  .links .btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* news: one at a time, the next one looks in */
+  .news-panel {
+    padding: 22px 0 20px;
+  }
+
+  .news-panel > h2 {
+    margin: 0 var(--p-window) 14px;
+  }
+
+  .news {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 var(--p-window) 4px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--p-window);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-end, 40px)), transparent);
+  }
+
+  .news::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news.is-moved {
+    --fade-top: 26px;
+  }
+
+  .news li {
+    display: block;
+    flex: none;
+    width: min(70%, 262px);
+    padding-right: 20px;
+    scroll-snap-align: start;
+  }
+
+  .news li + li {
+    margin-top: 0;
+    padding-left: 20px;
+    border-left: 1px solid rgba(12, 44, 130, 0.18);
+  }
+
+  .news time {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .shelf {
+    padding-top: 18px;
+  }
+
+  .shelf__head {
+    flex-wrap: nowrap;
+    margin-inline: 4px;
+  }
+
+  .shelf__head .wide {
+    display: none;
+  }
+
+  .shelf h2 {
+    font-size: 26px;
+  }
+
+  .shelf__head .btn--glass {
+    height: 42px;
+    margin-left: auto;
+    padding-inline: 16px 13px;
+  }
+
+  /* one cover in the middle, its neighbours to both sides */
+  .rack .bibliography {
+    --side: 11vw;
+
+    scroll-snap-type: x mandatory;
+  }
+
+  .rack .bibliography > li {
+    width: 78vw;
+    scroll-snap-align: center;
+  }
+
+  .list-head {
+    gap: 14px;
+    padding: 8px 4px 0;
+  }
+
+  .years {
+    width: 100%;
+  }
+
+  .years button,
+  .years__ink span {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding-inline: 0;
+    line-height: 41px;
+  }
+
+  .archive {
+    gap: 14px;
+  }
+
+  .archive[data-view="all"] .card {
+    padding: 8px 8px 14px;
+    border-radius: 22px;
+  }
+
+  .archive[data-view="all"] .card__page {
+    padding: 11px 11px 0;
+    border-radius: 14px;
+  }
+
+  .archive[data-view="all"] .card h3 {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .archive[data-view="all"] .venue {
+    height: 27px;
+    margin: -27px 0 0 4px;
+    padding-inline: 9px;
+    font-size: 12.5px;
+    line-height: 26px;
+    gap: 5px;
+  }
+
+  .archive[data-view="all"] .venue strong {
+    font-size: 14.5px;
+  }
+
+  .archive[data-view="all"] .card__open {
+    right: 7px;
+    bottom: 7px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .archive[data-view="all"] :is(.card__authors, .pub-actions) {
+    display: none;
+  }
+
+  /* a single year: large covers to swipe, as on the first page */
+  .archive[data-view="year"] {
+    display: block;
+  }
+
+  .archive[data-view="year"] ol.bibliography {
+    display: flex;
+    gap: 14px;
+    margin: -20px calc(50% - 50vw) 0;
+    padding: 20px 11vw 50px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .archive[data-view="year"] .bibliography > li {
+    flex: none;
+    width: 78vw;
+    scroll-snap-align: center;
+  }
+
+  .cv li {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .cv__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cv--line li:not(:last-child)::before {
+    left: 23px;
+  }
+
+  .cv li:not(:last-child) {
+    padding-bottom: 26px;
+  }
+
+  .cv--plain li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cv--plain li:not(:last-child) {
+    padding-bottom: 13px;
+  }
+
+  .cv--line .cv__date {
+    grid-row: 1;
+    grid-column: 2;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .cv--line .cv__text {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .cv--line .cv__logo {
+    grid-row: 1 / 3;
+  }
+}

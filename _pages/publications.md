@@ -3,37 +3,13 @@ layout: default
 title: "Publications"
 description: "Publications by Jixuan Leng."
 permalink: /publications/
-body_class: "publications-page"
-years: [2026, 2025, 2024]
 ---
-{% assign years = page.years %}
-
-<section class="section section--subhero">
-  <div class="shell">
-    <div class="section-heading section-heading--tight" data-reveal>
-      <h1 class="display display--subpage">All&nbsp;&nbsp;Publications</h1>
-    </div>
-
-    <div class="filter-bar" data-reveal>
-      <button class="filter-chip is-active" type="button" data-filter-year="all" aria-pressed="true">All</button>
-      {% for year in years %}
-        <button class="filter-chip" type="button" data-filter-year="{{ year }}" aria-pressed="false">{{ year }}</button>
-      {% endfor %}
-    </div>
+<div class="page">
+  <header class="list-head">
+    <h1>{{ page.title }}</h1>
+    <div class="years" data-years data-glass data-rim="15" data-depth="36" data-tint="0.5" role="group" aria-label="Filter by year" hidden></div>
+  </header>
+  <div class="archive" data-archive data-papers data-view="all">
+    {% bibliography --group_by year --group_order descending --template pub-page %}
   </div>
-</section>
-
-<section class="section section--tinted">
-  <div class="shell publication-stack">
-    {% for year in years %}
-      <section class="publication-year" id="year-{{ year }}" data-publication-year="{{ year }}">
-        <div class="publication-year__header" data-reveal>
-          <span>{{ year }}</span>
-        </div>
-        <div class="paper-grid">
-          {% bibliography --query @*[year={{ year }}] --template pub-card %}
-        </div>
-      </section>
-    {% endfor %}
-  </div>
-</section>
+</div>

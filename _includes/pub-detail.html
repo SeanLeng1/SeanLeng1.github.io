@@ -1,0 +1,9 @@
+{%- comment -%} The text half of the paper window, shared by both kinds of card. {%- endcomment -%}
+<div class="paper__text" tabindex="-1">
+  {% include pub-label.html %}
+  <h2>{{ entry.title }}</h2>
+  <p class="soft">{% include pub-venue.html %}</p>
+  <p>{% include pub-authors.html limit=999 %}</p>
+  {% if entry.abstract %}<p>{{ entry.abstract }}</p>{% endif %}
+  {% include pub-actions.html %}
+</div>

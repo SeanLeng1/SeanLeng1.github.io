@@ -40,6 +40,18 @@ jobs:
     - name: Install dependencies
       run: bundle config set path 'vendor/bundle' && bundle install
 
+    - name: Cache the pictures of the papers
+      uses: actions/cache@v4
+      with:
+        path: images/generated
+        key: pictures-${{ hashFiles('_bibliography/papers.bib') }}
+        restore-keys: pictures-
+
+    # without them the site still works, so a failure here does not stop the deploy
+    - name: Make the pictures of the papers
+      continue-on-error: true
+      run: npm ci --prefix _scripts && node _scripts/previews.mjs
+
     - name: Build Jekyll site
       run: bundle exec jekyll build
 

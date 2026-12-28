@@ -1,0 +1,4 @@
+{%- comment -%} Sets page_image: the picture of the paper's first page, if there is one (see _scripts/previews.mjs). {%- endcomment -%}
+{%- assign page_want = '/images/generated/pages/' | append: entry.key | append: '.webp' -%}
+{%- assign page_image = nil -%}
+{%- for file in site.static_files -%}{%- if file.path == page_want -%}{%- assign page_image = page_want | relative_url -%}{%- endif -%}{%- endfor -%}

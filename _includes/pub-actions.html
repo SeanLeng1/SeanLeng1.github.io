@@ -1,0 +1,9 @@
+<ul class="pub-actions" aria-label="Links for this paper">
+  {%- if pdf_link %}<li><a href="{{ pdf_link }}" target="_blank" rel="noopener">PDF</a></li>{% endif -%}
+  {%- if arxiv_link %}<li><a href="{{ arxiv_link }}" target="_blank" rel="noopener">arXiv</a></li>{% endif -%}
+  {%- if entry.openreview %}<li><a href="{{ entry.openreview }}" target="_blank" rel="noopener">OpenReview</a></li>{% endif -%}
+  {%- if entry.website %}<li><a href="{{ entry.website }}" target="_blank" rel="noopener">Website</a></li>{% endif -%}
+  {%- if entry.url and entry.url != entry.arxiv and entry.url != entry.website and entry.url != entry.openreview %}<li><a href="{{ entry.url }}" target="_blank" rel="noopener">Paper</a></li>{% endif -%}
+  {%- if entry.code %}<li><a href="{{ entry.code }}" target="_blank" rel="noopener">Code</a></li>{% endif -%}
+  {%- if entry.dataset %}<li><a href="{{ entry.dataset }}" target="_blank" rel="noopener">Data</a></li>{% endif -%}
+</ul>

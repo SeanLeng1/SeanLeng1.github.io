@@ -1,8 +1,23 @@
 name = "visitor-globe"
 main = "worker.js"
 compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[alias]
+"node:crypto" = "./node-crypto-compat.js"
 
 # After running `npx wrangler kv namespace create VISITS`, paste the id below.
 [[kv_namespaces]]
 binding = "VISITS"
 id = "d8cdc7125f0443849ec83b4df9be03d2"
+
+[[kv_namespaces]]
+binding = "NETEASE_SESSION"
+id = "9da8222b125c48a596ba20aece9d182b"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability.logs]
+enabled = true
+invocation_logs = false

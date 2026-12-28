@@ -11,6 +11,8 @@
  * homepage needs.
  */
 
+import { readMusicCookie, renewMusicSession } from "./netease-session.js";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -37,6 +39,10 @@ const parseVisit = (raw) => {
 };
 
 export default {
+  async scheduled(_controller, env) {
+    await renewMusicSession(env);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 
@@ -87,9 +93,8 @@ export default {
       return json({ markers });
     }
 
-    /* Meting-compatible NetEase proxy. When the NETEASE_MUSIC_U secret is
-     * set (a VIP account cookie), /meting?type=url returns full-length
-     * tracks instead of the anonymous 30-second previews. */
+    /* Meting-compatible NetEase proxy. The session starts from the
+     * NETEASE_MUSIC_U secret and Cron renews it in the background. */
     if (url.pathname === "/meting" && request.method === "GET") {
       if (!allowedSite(request)) return json({ error: "forbidden" }, 403);
       return handleMeting(request, url, env);
@@ -121,7 +126,9 @@ const allowedSite = (request) => {
         h.endsWith(".jixuanleng.com") ||
         h === "seanleng1.github.io" ||
         h === "localhost" ||
-        h === "127.0.0.1"
+        h === "127.0.0.1" ||
+        /* the local network, to preview on a phone */
+        /^(10\.\d+|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(h)
       );
     } catch {
       return false;
@@ -134,24 +141,25 @@ const allowedSite = (request) => {
   return true;
 };
 
-const neteaseHeaders = (env) => ({
+const neteaseHeaders = (musicU) => ({
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
   Referer: "https://music.163.com/",
-  ...(env.NETEASE_MUSIC_U ? { Cookie: `MUSIC_U=${env.NETEASE_MUSIC_U}` } : {})
+  ...(musicU ? { Cookie: `MUSIC_U=${musicU}` } : {})
 });
 
 const handleMeting = async (request, url, env) => {
   const type = url.searchParams.get("type");
   const id = url.searchParams.get("id");
-  const headers = neteaseHeaders(env);
-
   if (!id) return json({ error: "missing id" }, 400);
+
+  const musicU = await readMusicCookie(env);
+  const headers = neteaseHeaders(musicU);
 
   /* No VIP cookie configured: pass the public Meting API through untouched
    * (its per-song auth tokens stay valid), so the site keeps the same
    * 30s-preview behaviour it had before. */
-  if (!env.NETEASE_MUSIC_U) {
+  if (!musicU) {
     if (type !== "playlist") return json({ error: "unsupported without cookie" }, 400);
     const res = await fetch(
       `https://api.i-meto.com/meting/api?server=netease&type=playlist&id=${encodeURIComponent(id)}`

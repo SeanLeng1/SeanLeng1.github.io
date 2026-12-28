@@ -9,24 +9,24 @@ timezone: America/Los_Angeles
 include:
   - _pages
 
+# not part of the published site
 exclude:
-  - legacy
-  - docs
-  - vendor
-  - node_modules
   - globe-worker
-  - _site
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - notes.txt
+  - run_server.sh
 
-# Cloudflare Worker endpoint that powers the visitor globe (see globe-worker/).
-# Paste your deployed worker URL here, e.g. "https://visitor-globe.<you>.workers.dev"
+# The Cloudflare Worker behind the visitor globe and the music player (see globe-worker/).
 visitor_globe_api: "https://visitor-globe.jixuanleng.workers.dev"
 
 markdown: kramdown
 highlighter: rouge
 permalink: /:categories/:title/
-
-sass:
-  style: compressed
 
 defaults:
   - scope:

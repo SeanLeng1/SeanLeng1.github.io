@@ -1,8 +1,17 @@
+# made by Jekyll, Bundler and npm
 _site/
 .jekyll-metadata
 .sass-cache/
 .bundle/
 vendor/bundle/
-push.sh
+_scripts/node_modules/
+
+# made during the deploy (see _scripts/previews.mjs)
+images/generated/
+
+# only on this computer
 .DS_Store
+.wrangler/
 notes.txt
+push.sh
+run_server.sh

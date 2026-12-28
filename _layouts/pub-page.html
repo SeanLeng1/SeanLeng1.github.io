@@ -1,0 +1,22 @@
+{%- comment -%}
+  Publications page: a paper shown by its own first page, and readable in the
+  window that opens. The picture of the page is made by _scripts/previews.mjs; until
+  there is one, the figure stands in.
+{%- endcomment -%}
+{%- include pub-links.html -%}
+{%- include page-src.html -%}
+{%- if entry.preview -%}{%- include figure-src.html src=entry.preview -%}{%- endif -%}
+<article class="card" data-paper data-key="{{ entry.key }}" data-glass data-rim="16" data-depth="42">
+  <div class="card__page">
+    {%- if page_image -%}
+      <img src="{{ page_image }}" alt="" loading="lazy" decoding="async">
+    {%- elsif entry.preview -%}
+      <img class="is-figure" src="{{ fig_small }}" alt="" loading="lazy" decoding="async">
+    {%- else -%}
+      <span>{{ entry.abbr | default: entry.year }}</span>
+    {%- endif -%}
+    <button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2"/></svg></button>
+  </div>
+  {% include pub-caption.html %}
+  {% include pub-window.html %}
+</article>

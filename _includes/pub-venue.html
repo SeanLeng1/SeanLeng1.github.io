@@ -1,0 +1,3 @@
+{%- assign venue = entry.booktitle | default: entry.journal | default: 'Preprint' -%}
+{%- assign venue_year = entry.year | append: '' -%}
+{{ venue }}{% unless venue contains venue_year %}, {{ venue_year }}{% endunless %}{% if entry.note and entry.note != '' %}. {{ entry.note }}{% endif %}

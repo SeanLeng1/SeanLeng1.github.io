@@ -1,0 +1,15 @@
+{%- comment -%} Sets pdf_link and paper_link from a bibliography entry. {%- endcomment -%}
+{%- assign pdf_link = nil -%}
+{%- assign paper_link = nil -%}
+{%- assign arxiv_link = nil -%}
+{%- if entry.arxiv -%}
+  {%- assign pdf_link = entry.arxiv | replace: '/abs/', '/pdf/' -%}
+  {%- if entry.arxiv contains 'arxiv.org' -%}{%- assign arxiv_link = entry.arxiv -%}{%- endif -%}
+{%- endif -%}
+{%- if pdf_link -%}
+  {%- unless pdf_link contains '://' -%}{%- assign pdf_link = pdf_link | relative_url -%}{%- endunless -%}
+{%- endif -%}
+{%- assign paper_link = entry.url | default: entry.website | default: pdf_link | default: entry.openreview -%}
+{%- if paper_link -%}
+  {%- unless paper_link contains '://' -%}{%- assign paper_link = paper_link | relative_url -%}{%- endunless -%}
+{%- endif -%}

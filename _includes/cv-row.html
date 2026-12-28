@@ -1,0 +1,14 @@
+{%- comment -%} "Now" or "Present" in the date marks a row as current. {%- endcomment -%}
+{%- assign cv_now = false -%}
+{%- if include.item.date contains 'Now' or include.item.date contains 'Present' -%}{%- assign cv_now = true -%}{%- endif -%}
+<li{% if cv_now %} class="is-now"{% endif %}>
+  <span class="cv__logo">{% if include.item.logo %}<img src="{{ include.item.logo | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+  <div class="cv__text">
+    {%- if include.item.institution -%}
+      <strong>{{ include.item.program }}</strong><div>{{ include.item.institution }}{% if include.item.location %}, {{ include.item.location }}{% endif %}</div>
+    {%- else -%}
+      {{ include.item.text }}
+    {%- endif -%}
+  </div>
+  <span class="cv__date">{{ include.item.date | replace: ' - ', '–' }}</span>
+</li>

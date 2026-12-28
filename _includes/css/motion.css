@@ -1,0 +1,211 @@
+/* Motion that belongs to the look of things. What scrolling does, choosing a year and
+   going from page to page are arranged by motion.js. */
+
+/* what motion.js brings in from below, until its turn comes */
+.is-waiting {
+  opacity: 0;
+}
+
+/* ---- on a phone covers turn as they pass: flat in the middle, leaning in at the sides ---- */
+
+@media (prefers-reduced-motion: no-preference) and (hover: none) and (max-width: 620px) {
+  @supports (animation-timeline: view(inline)) {
+    .rack .bibliography > li,
+    .archive[data-view="year"] .bibliography > li {
+      animation: pass-near linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+.hero {
+  perspective: 1500px;
+}
+
+/* ---- cards: the glass itself answers the hand, it swells under it (glass.js) ---- */
+
+.card {
+  transition: scale 0.6s var(--out);
+}
+
+.card::before {
+  transition: opacity 0.5s;
+}
+
+.card__figure img {
+  transition: transform 0.9s var(--out);
+}
+
+.card h3 a {
+  transition: color 0.25s;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    scale: 1.012;
+  }
+
+  .card:hover .card__figure img {
+    transform: scale(1.03);
+  }
+
+  .card:hover h3 a {
+    color: var(--accent);
+  }
+}
+
+/* with room for one, the neighbours come closer, so that they are seen */
+@keyframes pass-near {
+  0% {
+    transform: perspective(900px) translateX(-26%) rotateY(-30deg) scale(0.9);
+  }
+  50% {
+    transform: perspective(900px) translateX(0%) rotateY(0deg) scale(1);
+  }
+  100% {
+    transform: perspective(900px) translateX(26%) rotateY(30deg) scale(0.9);
+  }
+}
+
+/* ---- the picture slides sideways from page to page ---- */
+
+.scene {
+  transform: translateX(var(--pan, 0));
+  transition: transform 0.95s var(--move);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* once, when the site is opened. Whoever travels from page to page has arrived already */
+  :root:not([data-been]) :is(.hero > *, .list-head) {
+    animation: settle 0.9s var(--out) backwards;
+  }
+
+  :root:not([data-been]) .hero > :nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .cv--line .is-now .cv__logo::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid var(--live);
+    animation: ping 2.8s ease-out 6;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: perspective(1200px) translateY(60px) rotateX(-14deg) scale(0.96);
+  }
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.7;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+/* ---- from page to page ----
+   The bar and the picture behind stay; only the content travels. motion.js names
+   the actors and writes the parts that depend on who is on stage. */
+
+[data-go] .backdrop {
+  view-transition-name: backdrop;
+}
+
+[data-go] .bar {
+  view-transition-name: bar;
+}
+
+[data-go] .music {
+  view-transition-name: music;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+:root[data-go]::view-transition-old(backdrop),
+:root[data-go]::view-transition-old(bar),
+:root[data-go]::view-transition-old(music) {
+  display: none;
+}
+
+:root[data-go]::view-transition-new(backdrop),
+:root[data-go]::view-transition-new(bar),
+:root[data-go]::view-transition-new(music) {
+  animation: none;
+}
+
+:root[data-go]::view-transition-group(*) {
+  animation-duration: 0.56s;
+  animation-timing-function: var(--move);
+  animation-fill-mode: both;
+}
+
+:root[data-go]::view-transition-old(*),
+:root[data-go]::view-transition-new(*) {
+  animation-duration: 0.22s; /* one picture of a paper turns into the other early in its flight */
+}
+
+:root[data-go]::view-transition-old(page-title),
+:root[data-go]::view-transition-new(page-title) {
+  width: auto;
+  height: 100%;
+}
+
+:root[data-go]::view-transition-old(root) {
+  animation: 0.18s var(--fade) both fold-away;
+}
+
+:root[data-go]::view-transition-new(root) {
+  animation: 0.5s var(--out) 0.2s both stand-up;
+}
+
+@keyframes stand-up {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(90px) rotateX(-22deg);
+  }
+}
+
+@keyframes fold-away {
+  to {
+    opacity: 0;
+    transform: perspective(1200px) scale(0.86) rotateX(10deg);
+  }
+}
+
+@keyframes to-left {
+  to {
+    opacity: 0;
+    transform: perspective(1400px) translateX(-46%) rotateY(26deg) scale(0.92);
+  }
+}
+
+@keyframes to-right {
+  to {
+    opacity: 0;
+    transform: perspective(1400px) translateX(52%) rotateY(-28deg) scale(0.92);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateX(-46%) rotateY(26deg) scale(0.92);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateX(52%) rotateY(-28deg) scale(0.92);
+  }
+}

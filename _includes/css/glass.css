@@ -1,0 +1,433 @@
+/* The picture behind the page, the glass, the buttons and the bar.
+
+   Glass comes in two kinds. Panels in the page (data-glass) are drawn by
+   glass.js into a canvas of their own, .pane. The bar floats over live content,
+   so the browser bends that itself (.glass, see bar.js). Until the script has
+   drawn, and without WebGL, both are frosted white. */
+
+/* Seen until the picture is ready: the same colours, blurred. */
+.backdrop {
+  position: fixed;
+  top: -18px; /* room to shift against the panels, see motion.js */
+  left: -24px;
+  right: -24px;
+  z-index: -1;
+  height: calc(100lvh + 36px);
+  background: linear-gradient(156deg, #edf3fe 12%, #cbddfb 40%, #b0cbf9 56%, #dcebf9 74%, #eaf1fd);
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* taller than the window; it moves up a little as the page scrolls */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  opacity: 0;
+}
+
+.has-gl .scene {
+  opacity: 1;
+}
+
+.panel,
+.card,
+.years,
+.btn--glass {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--lift);
+}
+
+.panel.is-glass,
+.card.is-glass,
+.years.is-glass,
+.btn--glass.is-glass {
+  background: none;
+}
+
+/* Text is cut into the glass: its upper edge lies in shade, its lower edge catches the
+   light. Titles are deep enough to show the light falling into them. */
+:is(.panel, .card, .paper) {
+  text-shadow: 0 1px 0.4px rgba(255, 255, 255, 0.85), 0 -0.6px 0.4px rgba(16, 44, 120, 0.34);
+}
+
+:is(.panel, .card, .shelf__head, .list-head, .year, .paper) :is(h1, h2) {
+  background: linear-gradient(#050f26 20%, #1a3266 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  /* the letters reach a little beyond their line */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.14em 0.1em;
+  margin-left: -0.1em;
+  filter: drop-shadow(0 1.2px 0.3px rgba(255, 255, 255, 0.95)) drop-shadow(0 -0.7px 0.3px rgba(10, 32, 96, 0.45));
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glassy {
+  position: relative;
+  isolation: isolate;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0.6));
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: var(--lens, blur(6px)) blur(6px) saturate(1.6);
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.14), 0 14px 34px -12px rgba(12, 44, 130, 0.45);
+  pointer-events: none;
+}
+
+/* the lit edge: bright where it faces the lamp, and again on the far corner */
+.glass::before,
+.btn::before,
+.popover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.4px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, #fff 4%, rgba(255, 255, 255, 0.35) 28%, rgba(255, 255, 255, 0.12) 52%, rgba(255, 255, 255, 0.5) 78%, #fff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* the body of the slab, just inside that edge */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -5px 9px -4px rgba(24, 78, 200, 0.28), inset 0 7px 9px -5px rgba(255, 255, 255, 0.95),
+    inset 7px 0 10px -7px rgba(255, 255, 255, 0.8), inset -7px 0 10px -7px rgba(24, 78, 200, 0.2);
+}
+
+/* small windows that open over the page: more frost, the same lit edge */
+.popover {
+  background: linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.7));
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  backdrop-filter: blur(26px) saturate(1.8);
+  box-shadow: var(--float), inset 0 -8px 16px -8px rgba(24, 78, 200, 0.22), inset 0 10px 16px -8px rgba(255, 255, 255, 0.95);
+}
+
+/* ---- buttons ----
+   Drops of clear glass on the panel. They brighten under the hand, give way when
+   pressed and spring back. */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 1px;
+  border-radius: 999px;
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.78) 8%, rgba(255, 255, 255, 0.24) 52%, rgba(255, 255, 255, 0.46));
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.22), 0 1px 1.5px rgba(12, 44, 130, 0.14),
+    0 9px 16px -9px rgba(12, 44, 130, 0.5), inset 0 -3px 5px -2px rgba(36, 96, 226, 0.24);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.5s var(--spring), box-shadow 0.25s, color 0.16s;
+}
+
+.btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.btn .logo {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.82;
+}
+
+.btn:active {
+  transform: scale(0.94, 0.9);
+  transition-duration: 0.09s, 0.09s, 0.16s;
+}
+
+.btn--main {
+  background: var(--drop);
+  box-shadow: 0 0 0 0.5px rgba(8, 40, 140, 0.5), 0 1px 2px rgba(8, 40, 140, 0.3), 0 12px 22px -10px rgba(20, 73, 209, 0.85),
+    inset 0 -6px 9px -4px rgba(150, 205, 255, 0.75), inset 0 6px 8px -5px rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(8, 40, 140, 0.35);
+}
+
+.btn--glass {
+  height: 44px;
+  padding: 0 18px 1px 20px;
+  box-shadow: 0 10px 22px -10px rgba(12, 44, 130, 0.5);
+}
+
+.has-gl .btn--glass::before {
+  content: none; /* glass.js lights this one */
+}
+
+@media (hover: hover) {
+  /* more light in the glass; nothing jumps */
+  .btn:hover {
+    filter: brightness(1.05) saturate(1.1);
+    box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.32), 0 2px 3px rgba(12, 44, 130, 0.14),
+      0 12px 20px -9px rgba(12, 44, 130, 0.6), inset 0 -3px 5px -2px rgba(36, 96, 226, 0.24), inset 0 0 0 20px rgba(255, 255, 255, 0.28);
+  }
+
+  .btn--main:hover {
+    box-shadow: 0 0 0 0.5px rgba(8, 40, 140, 0.5), 0 14px 24px -10px rgba(20, 73, 209, 0.95),
+      inset 0 -6px 9px -4px rgba(150, 205, 255, 0.85), inset 0 6px 8px -5px rgba(255, 255, 255, 0.7);
+  }
+
+  .btn svg:last-child:not(:first-child) {
+    transition: transform 0.4s var(--out);
+  }
+
+  .btn:hover svg:last-child:not(:first-child) {
+    transform: translateX(3px);
+  }
+}
+
+/* ---- bar ---- */
+
+.bar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding: 6px;
+  border-radius: 999px;
+  translate: -50% 0;
+}
+
+.bar nav {
+  position: relative;
+  display: flex;
+}
+
+.bar nav a,
+.bar__music {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 19px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.bar .tab {
+  display: none;
+}
+
+.bar__music {
+  transition: background 0.2s;
+}
+
+.bar__music[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+
+/* Folded, the bar shows only where you are in the page: the section's name over a
+   line that fills as you read. bar.js sets the widths, so both ends of the change are
+   real lengths. */
+.bar nav,
+.bar__here {
+  overflow: clip;
+  overflow-clip-margin: 10px;
+  transition: width 0.46s var(--move), opacity 0.2s;
+}
+
+.bar.is-small nav {
+  overflow-clip-margin: 0px;
+  opacity: 0;
+}
+
+.bar__here {
+  position: relative;
+  width: 0;
+  height: 40px;
+  overflow-clip-margin: 0px;
+  opacity: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+.bar.is-small .bar__here {
+  opacity: 1;
+}
+
+.bar__here span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 12px 0 18px;
+  white-space: nowrap;
+}
+
+.bar__here i {
+  position: absolute;
+  right: 12px;
+  bottom: 4px;
+  left: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--drop);
+  transform-origin: 0 50%;
+}
+
+/* One drop of glass serves the whole bar. Its front edge leaves first and the
+   back edge catches up, so it stretches on the way. */
+.bar__capsule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--l, 0px);
+  right: var(--r, 0px);
+  border-radius: 999px;
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 55%, rgba(255, 255, 255, 0.72));
+  box-shadow: 0 0 0 0.5px rgba(12, 44, 130, 0.18), 0 1px 2px rgba(12, 44, 130, 0.16), 0 8px 16px -7px rgba(12, 44, 130, 0.5),
+    inset 0 1px 0.5px #fff, inset 0 -5px 8px -4px rgba(36, 96, 226, 0.4);
+  opacity: 0;
+  transition: left 0.42s var(--move), right 0.42s var(--move), opacity 0.18s;
+}
+
+.bar__capsule.is-on {
+  opacity: 1;
+}
+
+.bar__capsule.to-right {
+  transition-duration: 0.46s, 0.24s, 0.18s;
+}
+
+.bar__capsule.to-left {
+  transition-duration: 0.24s, 0.46s, 0.18s;
+}
+
+@media (hover: hover) {
+  .bar__music:hover {
+    background: var(--accent-soft);
+  }
+}
+
+/* On a phone the bar is a row of tabs within reach of the thumb. */
+@media (max-width: 620px) {
+  .bar {
+    top: auto;
+    bottom: var(--foot);
+    border-radius: 28px;
+    transition: left 0.42s var(--move), translate 0.42s var(--move);
+  }
+
+  /* text passes right under the tabs: milk glass, and the page fades out below them */
+  .bar .glass {
+    background: linear-gradient(168deg, rgba(255, 255, 255, 0.97), rgba(238, 245, 255, 0.93) 55%, rgba(252, 254, 255, 0.96));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 38;
+    height: calc(var(--foot) + 92px);
+    background: linear-gradient(rgba(206, 223, 252, 0), rgba(206, 223, 252, 0.82) 46%, rgba(206, 223, 252, 0.96));
+    pointer-events: none;
+  }
+
+  .bar nav a,
+  .bar__music {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 96px;
+    height: 52px;
+    padding: 0;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .bar__music {
+    width: 78px;
+  }
+
+  .bar__capsule {
+    border-radius: 22px;
+  }
+
+  .bar .tab {
+    display: block;
+    width: 23px;
+    height: 23px;
+  }
+
+  .bar .beat {
+    height: 23px;
+    padding-bottom: 4px;
+    gap: 3px;
+  }
+
+  .bar.is-small .bar__music {
+    display: none;
+  }
+
+  .bar__here {
+    height: 44px;
+    line-height: 41px;
+  }
+
+  .bar__here span {
+    padding: 0 18px;
+  }
+
+  .bar__here i {
+    right: 18px;
+  }
+
+  /* while music is on, the tabs step down out of the way of a reader and the player takes
+     their place, see music.css */
+  .has-dock .bar.is-small {
+    translate: -50% calc(100% + var(--foot) + 24px);
+  }
+}

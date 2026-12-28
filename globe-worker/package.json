@@ -1,0 +1,8 @@
+{
+  "name": "visitor-globe-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hana-music-api": "8.0.2"
+  }
+}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Author names. Long lists are cut at include.limit but the site owner always
+  stays visible; the paper window shows everyone.
+{%- endcomment -%}
+{%- assign total_authors = entry.author_array | size -%}
+{%- assign limit = include.limit -%}
+{%- assign over = total_authors | minus: limit -%}
+{%- if over < 2 -%}{%- assign limit = total_authors -%}{%- endif -%}
+{%- assign shown = 0 -%}
+{%- for author in entry.author_array -%}
+  {%- assign is_self = false -%}
+  {%- if author.first == site.scholar.first_name and author.last == site.scholar.last_name -%}{%- assign is_self = true -%}{%- endif -%}
+  {%- if forloop.index <= limit or is_self -%}
+    {%- if shown > 0 %}, {% endif -%}
+    {%- if is_self and forloop.index > limit %}…, {% endif -%}
+    {%- if is_self -%}<strong>{{ author.first }} {{ author.last }}</strong>{%- else -%}<span>{{ author.first }} {{ author.last }}</span>{%- endif -%}
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign hidden_count = total_authors | minus: shown -%}
+{%- if hidden_count > 0 %} <span class="soft">and {{ hidden_count }} more</span>{%- endif -%}

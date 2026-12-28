@@ -1,7 +1,4 @@
 name: "Jixuan Leng"
-short_role: "PhD in Machine Learning at Carnegie Mellon University"
-affiliation: "Carnegie Mellon University"
-location: "Pittsburgh, USA"
 avatar: "/images/dog.png"
 
 email:
@@ -9,14 +6,27 @@ email:
   domain: "cs.cmu.edu"
   display: "jixuanl at cs.cmu.edu"
 
+# icon: a file in _includes/icons/ (optional)
 social_links:
   - title: "Google Scholar"
+    icon: "googlescholar"
     url: "https://scholar.google.com/citations?user=1lrOMKYAAAAJ"
   - title: "GitHub"
+    icon: "github"
     url: "https://github.com/SeanLeng1"
   - title: "LinkedIn"
+    icon: "linkedin"
     url: "https://www.linkedin.com/in/jixuan-leng-2862b2227/"
   - title: "DBLP"
+    icon: "dblp"
     url: "https://dblp.org/pid/261/6970.html"
 
 wechat_qr: "/images/wechat_public_account.jpg"
+
+# Places on the small globe. The first one faces you when it appears.
+# Shown until live visitor data arrives (see visitor_globe_api in _config.yml).
+places:
+  - { name: "Pittsburgh", lat: 40.44, lng: -79.99 }
+  - { name: "Rochester", lat: 43.16, lng: -77.61 }
+  - { name: "St. Louis", lat: 38.63, lng: -90.20 }
+  - { name: "Mountain View", lat: 37.42, lng: -122.08 }

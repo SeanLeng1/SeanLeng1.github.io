@@ -1,9 +1,10 @@
-brand_mark: "JL"
-
+# Shown in the bar, in this order. icon: a file in _includes/icons/, seen on phones.
 links:
   home:
     title: "Home"
+    icon: "home"
     url: "/"
   publications:
     title: "Publications"
+    icon: "papers"
     url: "/publications/"

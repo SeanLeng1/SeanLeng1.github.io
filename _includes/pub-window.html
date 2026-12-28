@@ -1,0 +1,18 @@
+{%- comment -%}
+  What the paper window holds, the same for both kinds of card. The figure is a sleeve
+  and the first page stands in it; pulled out, it can be read. Needs page_image,
+  fig_small, fig_large and pdf_link.
+{%- endcomment -%}
+<template>
+  <div class="paper__sleeve"{% if pdf_link %} data-pdf="{{ pdf_link }}"{% endif %}>
+    {%- if page_image -%}
+      <div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="{{ page_image }}" alt="First page of the paper"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2"/></svg></i></button></div>
+    {%- endif -%}
+    {%- if entry.preview -%}
+      <button class="paper__front" type="button" aria-label="Read the paper"><img src="{{ fig_small }}" data-large="{{ fig_large }}" alt="Figure from the paper"><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5"/></svg>Figure</b></button>
+    {%- elsif page_image == nil -%}
+      <span>{{ entry.abbr | default: entry.year }}</span>
+    {%- endif -%}
+  </div>
+  {% include pub-detail.html %}
+</template>

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sets fig_small / fig_large for include.src. Uses the web-sized copy in
+  images/generated (see _scripts/previews.mjs) when there is one, otherwise the original.
+{%- endcomment -%}
+{%- assign fig_small = include.src -%}
+{%- assign fig_large = include.src -%}
+{%- unless include.src contains '://' -%}
+  {%- assign fig_name = include.src | split: '/' | last | split: '.' | first -%}
+  {%- assign want_small = '/images/generated/w900/' | append: fig_name | append: '.webp' -%}
+  {%- assign want_large = '/images/generated/w2000/' | append: fig_name | append: '.webp' -%}
+  {%- for file in site.static_files -%}
+    {%- if file.path == want_small -%}{%- assign fig_small = want_small -%}{%- endif -%}
+    {%- if file.path == want_large -%}{%- assign fig_large = want_large -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign fig_small = fig_small | relative_url -%}
+  {%- assign fig_large = fig_large | relative_url -%}
+{%- endunless -%}
