@@ -75,6 +75,8 @@
 .music input {
   border: 0;
   background: none;
+  user-select: text;
+  -webkit-user-select: text; /* Safari takes no typing in a field that cannot be selected */
 }
 
 .music :is(i, em) {
@@ -1887,6 +1889,7 @@
   }
 
   .music .deck__head {
+    pointer-events: none; /* it lies across the search field; its buttons can still be pressed */
     left: 12px;
     right: 12px;
     top: 8px;
