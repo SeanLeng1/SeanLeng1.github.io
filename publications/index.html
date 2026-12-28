@@ -6,8 +6,9 @@
     
     
     
+    
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Publications - Jixuan Leng</title>
     <meta name="description" content="Publications by Jixuan Leng.">
     <meta property="og:type" content="website">
@@ -20,1191 +21,482 @@
     <script>
       document.documentElement.classList.add('has-js');
     </script>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/commissioner-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/commissioner-text.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="manifest" href="/images/site.webmanifest">
-    <meta name="theme-color" content="#f5f5f7">
+    <meta name="theme-color" content="#dce9ff">
     <meta name="visitor-globe-api" content="https://visitor-globe.jixuanleng.workers.dev">
-    <link rel="stylesheet" href="/assets/css/main.css?v=39">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798446397">
   </head>
-  <body class="publications-page">
-    <div class="page-loader" data-page-loader aria-live="polite" aria-label="Loading site experience">
-      <div class="page-loader__panel">
-        <div class="page-loader__track" aria-hidden="true">
-          <span class="page-loader__bar" data-page-loader-bar></span>
-        </div>
-        <p class="page-loader__progress" data-page-loader-progress>0%</p>
-      </div>
-    </div>
-
+  <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <span class="scroll-progress" aria-hidden="true"></span>
-    <div class="page-background" aria-hidden="true">
-      <canvas class="page-background__gl" data-gl-bg></canvas>
-      <span class="page-background__orb page-background__orb--one"></span>
-      <span class="page-background__orb page-background__orb--two"></span>
-      <span class="page-background__spotlight"></span>
-      <span class="page-background__grid"></span>
-    </div>
-    <div class="page-grain" aria-hidden="true"></div>
-    <div class="side-rail side-rail--left" aria-hidden="true">Efficient · Reliable · Aligned</div>
-    <div class="side-rail side-rail--right" aria-hidden="true">Jixuan Leng — Portfolio</div>
 
-    <header class="site-header" data-site-header>
-      <div class="site-header__inner">
-        <a class="site-brand" href="/" aria-label="Jixuan Leng">
-          <span class="site-brand__mark">JL</span>
-          <span class="site-brand__text">
-            <span>Jixuan Leng</span>
-            <small>PhD in Machine Learning at Carnegie Mellon University</small>
-          </span>
-        </a>
+    <div class="backdrop" aria-hidden="true"><canvas class="scene" data-scene></canvas></div>
 
-        <div class="site-header__actions">
+    <header class="bar glassy" data-header>
+      <span class="glass" data-lens aria-hidden="true"></span>
+      <nav data-nav-menu aria-label="Main">
+        <span class="bar__capsule" data-capsule aria-hidden="true"></span>
+        
           
-            <div
-              class="site-music"
-              data-music-root
-              style="--music-theme: #5e5ce6;"
-              data-theme="#5e5ce6"
-              data-server="netease"
-              data-type="playlist"
-              data-id="602810440"
-              data-api="https://visitor-globe.jixuanleng.workers.dev/meting?server=:server&type=:type&id=:id&limit=12&auth=:auth&r=:r"
-              data-volume="0.10"
-              data-limit="12"
-              data-autoplay="false"
-              data-fallback-url="https://music.163.com/#/playlist?id=602810440">
-              <button class="site-music__trigger site-header__control" type="button" data-music-toggle aria-expanded="false" aria-controls="site-music-panel">
-                <span class="site-music__glyph" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </span>
-                <span class="site-music__label">Music</span>
-              </button>
-
-              <div class="site-music__panel" id="site-music-panel" data-music-panel hidden>
-                <div class="site-music__panel-shell">
-                  <div class="site-music__panel-head">
-                    <div class="site-music__panel-copy">
-                      <p class="site-music__eyebrow">Now Playing</p>
-                      <p class="site-music__track" data-music-track>Curated Listening</p>
-                      <p class="site-music__artist" data-music-artist>Open the player to keep listening across pages.</p>
-                      <span class="site-music__quality" data-music-quality hidden></span>
-                    </div>
-                    <button class="site-music__close" type="button" data-music-close aria-label="Close music player">Close</button>
-                  </div>
-                  <div class="site-music__volume" data-music-volume-row>
-                    <button class="site-music__mute" type="button" data-music-mute aria-label="Toggle mute">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"></path>
-                        <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-                        <path class="wave" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"></path>
-                      </svg>
-                    </button>
-                    <input class="site-music__volume-range" type="range" min="0" max="100" step="any" value="10" data-music-volume aria-label="Volume">
-                    <button class="site-music__lyrics-toggle is-on" type="button" data-lyrics-toggle aria-label="Toggle floating lyrics" aria-pressed="true" title="Floating lyrics">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 18V6l10-2v11"></path>
-                        <circle cx="6.5" cy="18" r="2.5"></circle>
-                        <circle cx="16.5" cy="15" r="2.5"></circle>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="site-music__search" data-music-search-row>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7"></circle>
-                      <path d="m20 20-3.8-3.8"></path>
-                    </svg>
-                    <input type="search" placeholder="Search playlist" data-music-search aria-label="Search playlist" autocomplete="off">
-                    <span class="site-music__search-count" data-music-search-count hidden></span>
-                  </div>
-                  <div class="site-music__player" data-music-player></div>
-                  <a class="site-music__fallback" href="https://music.163.com/#/playlist?id=602810440" target="_blank" rel="noopener" data-music-fallback hidden>Open Playlist</a>
-                </div>
-              </div>
-            </div>
+          <a href="/"><svg class="tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8V18.5a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9V20H5.5A1.5 1.5 0 0 1 4 18.5Z"/></svg>
+<span>Home</span></a>
+        
           
-
-          <nav class="site-nav" id="site-nav-menu" data-nav-menu>
-            
-              <a class="site-nav__link site-header__control" href="/">Home</a>
-            
-          </nav>
-        </div>
-      </div>
+          <a href="/publications/" aria-current="page"><svg class="tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5ZM14 3.5V8.5h5M9 12.5h6.5M9 16h6.5"/></svg>
+<span>Publications</span></a>
+        
+      </nav>
+      <span class="bar__here" data-here aria-hidden="true"><i data-read></i></span>
+      
+        <button class="bar__music" type="button" data-music-toggle aria-pressed="false" aria-expanded="false">
+          <span class="beat" aria-hidden="true"><i></i><i></i><i></i></span><span>Music</span>
+        </button>
+      
     </header>
 
     <main id="content">
-      
-<section class="section section--subhero">
-  <div class="shell">
-    <div class="section-heading section-heading--tight" data-reveal="">
-      <h1 class="display display--subpage">All&nbsp;&nbsp;Publications</h1>
-    </div>
-
-    <div class="filter-bar" data-reveal="">
-      <button class="filter-chip is-active" type="button" data-filter-year="all" aria-pressed="true">All</button>
-      
-        <button class="filter-chip" type="button" data-filter-year="2026" aria-pressed="false">2026</button>
-      
-        <button class="filter-chip" type="button" data-filter-year="2025" aria-pressed="false">2025</button>
-      
-        <button class="filter-chip" type="button" data-filter-year="2024" aria-pressed="false">2024</button>
-      
-    </div>
+      <div class="page">
+  <header class="list-head">
+    <h1>Publications</h1>
+    <div class="years" data-years="" data-glass="" data-rim="15" data-depth="36" data-tint="0.5" role="group" aria-label="Filter by year" hidden=""></div>
+  </header>
+  <div class="archive" data-archive="" data-papers="" data-view="all">
+    <h2 class="bibliography">2026</h2>
+<ol class="bibliography"><li><article class="card" data-paper="" data-key="leng2026concurconcordantauxiliaryrewards" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2026concurconcordantauxiliaryrewards.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
-</section>
+  <p class="venue venue--preprint"><strong>Preprint</strong> <span>2026</span></p>
 
-<section class="section section--tinted">
-  <div class="shell publication-stack">
-    
-      <section class="publication-year" id="year-2026" data-publication-year="2026">
-        <div class="publication-year__header" data-reveal="">
-          <span>2026</span>
-        </div>
-        <div class="paper-grid">
-          <ol class="bibliography"><li>
+<h3><a href="https://arxiv.org/abs/2610.36437" target="_blank" rel="noopener" data-open="">CONCUR: Concordant Auxiliary Rewards for Multi-Task, Multi-Reward Reinforcement Learning</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Si Si</span>, <span>Fei Wang</span> <span class="soft">and 4 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2610.36437" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2610.36437" target="_blank" rel="noopener">arXiv</a></li></ul>
 
 
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2610.36437"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2026concurconcordantauxiliaryrewards.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/concur.webp" data-large="/images/generated/w2000/concur.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--preprint"><strong>Preprint</strong> <span>2026</span></p>
 
+  <h2>CONCUR: Concordant Auxiliary Rewards for Multi-Task, Multi-Reward Reinforcement Learning</h2>
+  <p class="soft">Preprint, 2026
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Si Si</span>, <span>Fei Wang</span>, <span>Cho-Jui Hsieh</span>, <span>Jiong Zhang</span>, <span>Hsiang-Fu Yu</span>, <span>Inderjit S. Dhillon</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2610.36437" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2610.36437" target="_blank" rel="noopener">arXiv</a></li></ul>
 
+</div>
 
+</template>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/poss.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2506.03566.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="POSS: Position Specialist Generates Better Draft for Speculative Decoding PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
-  </div>
-
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">COLM</span>
-      
-      <span class="paper-card__year">2026</span>
-    </div>
-
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/abs/2506.03566" target="_blank" rel="noopener">POSS: Position Specialist Generates Better Draft for Speculative Decoding</a>
-      
-    </h3>
-
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author">Langlin Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Chengsong Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Di Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiaxin Huang</span>
-      
-      
-    </p>
-
-    <p class="paper-card__venue">
-      
-        Third Conference on Language Modeling (COLM)
-      
-    </p>
-
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2506.03566.pdf" target="_blank" rel="noopener">PDF</a>
-      <a href="https://arxiv.org/abs/2506.03566" target="_blank" rel="noopener">Paper</a>
-      
-      
-      <a href="https://github.com/shrango/PosS" target="_blank" rel="noopener">Code</a>
-      
-    </div>
-  </div>
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/groupdpo.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2604.15602.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="GroupDPO: Memory efficient Group-wise Direct Preference Optimization PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="huang2025posspositionspecialistgenerates" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/huang2025posspositionspecialistgenerates.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>COLM</strong> <span>2026</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">EMNLP</span>
-      
-      <span class="paper-card__year">2026</span>
-    </div>
+<h3><a href="https://arxiv.org/abs/2506.03566" target="_blank" rel="noopener" data-open="">POSS: Position Specialist Generates Better Draft for Speculative Decoding</a></h3>
+<p class="card__authors"><span>Langlin Huang</span>, <span>Chengsong Huang</span>, <strong>Jixuan Leng</strong> <span class="soft">and 2 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2506.03566" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2506.03566" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/shrango/PosS" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/abs/2604.15602" target="_blank" rel="noopener">GroupDPO: Memory efficient Group-wise Direct Preference Optimization</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Si Si</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Hsiang-Fu Yu</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Vinod Raman</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Inderjit S. Dhillon</span>
-      
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2506.03566"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/huang2025posspositionspecialistgenerates.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/poss.webp" data-large="/images/generated/w2000/poss.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>COLM</strong> <span>2026</span></p>
 
-    <p class="paper-card__venue">
-      
-        The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)
-      
-    </p>
+  <h2>POSS: Position Specialist Generates Better Draft for Speculative Decoding</h2>
+  <p class="soft">Third Conference on Language Modeling (COLM), 2026
+</p>
+  <p><span>Langlin Huang</span>, <span>Chengsong Huang</span>, <strong>Jixuan Leng</strong>, <span>Di Huang</span>, <span>Jiaxin Huang</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2506.03566" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2506.03566" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/shrango/PosS" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2604.15602.pdf" target="_blank" rel="noopener">PDF</a>
-      <a href="https://arxiv.org/abs/2604.15602" target="_blank" rel="noopener">Paper</a>
-      
-      
-      
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/efficient-confidence-test-time-scaling.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2503.00031.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Efficient Test-Time Scaling via Self-Calibration PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2026groupdpomemoryefficientgroupwise" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2026groupdpomemoryefficientgroupwise.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>EMNLP</strong> <span>2026</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">ICLR</span>
-      
-      <span class="paper-card__year">2026</span>
-    </div>
+<h3><a href="https://arxiv.org/abs/2604.15602" target="_blank" rel="noopener" data-open="">GroupDPO: Memory efficient Group-wise Direct Preference Optimization</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Si Si</span>, <span>Hsiang-Fu Yu</span> <span class="soft">and 2 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2604.15602" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2604.15602" target="_blank" rel="noopener">arXiv</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/pdf/2503.00031.pdf" target="_blank" rel="noopener">Efficient Test-Time Scaling via Self-Calibration</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author">Chengsong Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Langlin Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiacheng Liu</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiaxin Huang</span>
-      
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2604.15602"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2026groupdpomemoryefficientgroupwise.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/groupdpo.webp" data-large="/images/generated/w2000/groupdpo.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>EMNLP</strong> <span>2026</span></p>
 
-    <p class="paper-card__venue">
-      
-        International Conference on Learning Representations (ICLR)
-      
-    </p>
+  <h2>GroupDPO: Memory efficient Group-wise Direct Preference Optimization</h2>
+  <p class="soft">The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Si Si</span>, <span>Hsiang-Fu Yu</span>, <span>Vinod Raman</span>, <span>Inderjit S. Dhillon</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2604.15602" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2604.15602" target="_blank" rel="noopener">arXiv</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2503.00031.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      
-      
-      <a href="https://github.com/Chengsong-Huang/Self-Calibration" target="_blank" rel="noopener">Code</a>
-      
-    </div>
+</div>
+
+</template>
+
+</article>
+</li>
+<li><article class="card" data-paper="" data-key="huang2025efficienttesttimescalingselfcalibration" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/huang2025efficienttesttimescalingselfcalibration.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>ICLR</strong> <span>2026</span></p>
+
+<h3><a href="https://arxiv.org/pdf/2503.00031" target="_blank" rel="noopener" data-open="">Efficient Test-Time Scaling via Self-Calibration</a></h3>
+<p class="card__authors"><span>Chengsong Huang</span>, <span>Langlin Huang</span>, <strong>Jixuan Leng</strong> <span class="soft">and 2 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2503.00031" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2503.00031" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/Chengsong-Huang/Self-Calibration" target="_blank" rel="noopener">Code</a></li></ul>
+
+
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2503.00031"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/huang2025efficienttesttimescalingselfcalibration.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/efficient-confidence-test-time-scaling.webp" data-large="/images/generated/w2000/efficient-confidence-test-time-scaling.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>ICLR</strong> <span>2026</span></p>
+
+  <h2>Efficient Test-Time Scaling via Self-Calibration</h2>
+  <p class="soft">International Conference on Learning Representations (ICLR), 2026
+</p>
+  <p><span>Chengsong Huang</span>, <span>Langlin Huang</span>, <strong>Jixuan Leng</strong>, <span>Jiacheng Liu</span>, <span>Jiaxin Huang</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2503.00031" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2503.00031" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/Chengsong-Huang/Self-Calibration" target="_blank" rel="noopener">Code</a></li></ul>
+
+</div>
+
+</template>
+
 </article>
 </li></ol>
-        </div>
-      </section>
-    
-      <section class="publication-year" id="year-2025" data-publication-year="2025">
-        <div class="publication-year__header" data-reveal="">
-          <span>2025</span>
-        </div>
-        <div class="paper-grid">
-          <ol class="bibliography"><li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/reliable_survey.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="/images/paper_preview/4644_Reliable_and_Responsible_.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Reliable and Responsible Foundation Models PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<h2 class="bibliography">2025</h2>
+<ol class="bibliography"><li><article class="card" data-paper="" data-key="yang2025reliable" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/yang2025reliable.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--journal"><strong>TMLR</strong> <span>2025</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">TMLR</span>
-      
-      <span class="paper-card__year">2025</span>
-    </div>
+<h3><a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener" data-open="">Reliable and Responsible Foundation Models</a></h3>
+<p class="card__authors"><span>Xinyu Yang</span>, <span>Junlin Han</span>, <span>Rishi Bommasani</span>, …, <strong>Jixuan Leng</strong> <span class="soft">and 48 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2602.08145" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2602.08145" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener">OpenReview</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener">Reliable and Responsible Foundation Models</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author">Xinyu Yang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Junlin Han</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Rishi Bommasani</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jinqi Luo</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Wenjie Qu</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Wangchunshu Zhou</span>
-      
-        
-          
-      
-        <span class="paper-card__more">+46 more</span>
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2602.08145"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/yang2025reliable.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/reliable_survey.webp" data-large="/images/generated/w2000/reliable_survey.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--journal"><strong>TMLR</strong> <span>2025</span></p>
 
-    <p class="paper-card__venue">
-      
-        Transactions on Machine Learning Research (TMLR)
-      
-    </p>
+  <h2>Reliable and Responsible Foundation Models</h2>
+  <p class="soft">Transactions on Machine Learning Research (TMLR), 2025. Survey Certification
+</p>
+  <p><span>Xinyu Yang</span>, <span>Junlin Han</span>, <span>Rishi Bommasani</span>, <span>Jinqi Luo</span>, <span>Wenjie Qu</span>, <span>Wangchunshu Zhou</span>, <span>Adel Bibi</span>, <span>Xiyao Wang</span>, <span>Jaehong Yoon</span>, <span>Elias Stengel-Eskin</span>, <span>Shengbang Tong</span>, <span>Lingfeng Shen</span>, <span>Rafael Rafailov</span>, <span>Runjia Li</span>, <span>Zhaoyang Wang</span>, <span>Yiyang Zhou</span>, <span>Chenhang Cui</span>, <span>Yu Wang</span>, <span>Wenhao Zheng</span>, <span>Huichi Zhou</span>, <span>Jindong Gu</span>, <span>Zhaorun Chen</span>, <span>Peng Xia</span>, <span>Tony Lee</span>, <span>Thomas P Zollo</span>, <span>Vikash Sehwag</span>, <strong>Jixuan Leng</strong>, <span>Jiuhai Chen</span>, <span>Yuxin Wen</span>, <span>Huan Zhang</span>, <span>Zhun Deng</span>, <span>Linjun Zhang</span>, <span>Pavel Izmailov</span>, <span>Pang Wei Koh</span>, <span>Yulia Tsvetkov</span>, <span>Andrew Gordon Wilson</span>, <span>Jiaheng Zhang</span>, <span>James Zou</span>, <span>Cihang Xie</span>, <span>Hao Wang</span>, <span>Philip Torr</span>, <span>Julian McAuley</span>, <span>David Alvarez-Melis</span>, <span>Florian Tramèr</span>, <span>Kaidi Xu</span>, <span>Suman Jana</span>, <span>Chris Callison-Burch</span>, <span>Rene Vidal</span>, <span>Filippos Kokkinos</span>, <span>Mohit Bansal</span>, <span>Beidi Chen</span>, <span>Huaxiu Yao</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2602.08145" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2602.08145" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener">OpenReview</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="/images/paper_preview/4644_Reliable_and_Responsible_.pdf" target="_blank" rel="noopener">PDF</a>
-      <a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener">Paper</a>
-      
-      <a href="https://openreview.net/forum?id=nLJZh4M6S5" target="_blank" rel="noopener">OpenReview</a>
-      
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/SSRM.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2505.24217.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Semi-structured LLM Reasoners Can Be Rigorously Audited PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2025semistructuredllmreasonersrigorously" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2025semistructuredllmreasonersrigorously.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--preprint"><strong>Preprint</strong> <span>2025</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-      <span class="paper-card__year">2025</span>
-    </div>
+<h3><a href="https://arxiv.org/abs/2505.24217" target="_blank" rel="noopener" data-open="">Semi-structured LLM Reasoners Can Be Rigorously Audited</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Cassandra A. Cohen</span>, <span>Zhixian Zhang</span> <span class="soft">and 2 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2505.24217" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2505.24217" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/wwcohen/doctest-prompting" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/abs/2505.24217" target="_blank" rel="noopener">Semi-structured LLM Reasoners Can Be Rigorously Audited</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Cassandra A. Cohen</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Zhixian Zhang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Chenyan Xiong</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">William W. Cohen</span>
-      
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2505.24217"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2025semistructuredllmreasonersrigorously.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/SSRM.webp" data-large="/images/generated/w2000/SSRM.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--preprint"><strong>Preprint</strong> <span>2025</span></p>
 
-    <p class="paper-card__venue">
-      
-        Preprint
-      
-    </p>
+  <h2>Semi-structured LLM Reasoners Can Be Rigorously Audited</h2>
+  <p class="soft">Preprint, 2025
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Cassandra A. Cohen</span>, <span>Zhixian Zhang</span>, <span>Chenyan Xiong</span>, <span>William W. Cohen</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2505.24217" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2505.24217" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/wwcohen/doctest-prompting" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2505.24217.pdf" target="_blank" rel="noopener">PDF</a>
-      <a href="https://arxiv.org/abs/2505.24217" target="_blank" rel="noopener">Paper</a>
-      
-      
-      <a href="https://github.com/wwcohen/doctest-prompting" target="_blank" rel="noopener">Code</a>
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/crosswordbench-data-pipeline.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2504.00043.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="CrossWordBench: Evaluating the Reasoning Capabilities of LLMs and LVLMs with Controllable Puzzle Generation PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2025crosswordbenchevaluatingreasoningcapabilities" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2025crosswordbenchevaluatingreasoningcapabilities.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>COLM</strong> <span>2025</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">COLM</span>
-      
-      <span class="paper-card__year">2025</span>
-    </div>
+<h3><a href="https://arxiv.org/pdf/2504.00043" target="_blank" rel="noopener" data-open="">CrossWordBench: Evaluating the Reasoning Capabilities of LLMs and LVLMs with Controllable Puzzle Generation</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Chengsong Huang</span>, <span>Langlin Huang</span> <span class="soft">and 4 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2504.00043" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2504.00043" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/SeanLeng1/CrossWordBench" target="_blank" rel="noopener">Code</a></li><li><a href="https://huggingface.co/datasets/HINT-lab/CrossWordBench" target="_blank" rel="noopener">Data</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/pdf/2504.00043.pdf" target="_blank" rel="noopener">CrossWordBench: Evaluating the Reasoning Capabilities of LLMs and LVLMs with Controllable Puzzle Generation</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Chengsong Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Langlin Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Bill Yuchen Lin</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">William W. Cohen</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Haohan Wang</span>
-      
-        
-          
-      
-        <span class="paper-card__more">+1 more</span>
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2504.00043"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2025crosswordbenchevaluatingreasoningcapabilities.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/crosswordbench-data-pipeline.webp" data-large="/images/generated/w2000/crosswordbench-data-pipeline.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>COLM</strong> <span>2025</span></p>
 
-    <p class="paper-card__venue">
-      
-        Second Conference on Language Modeling (COLM)
-      
-    </p>
+  <h2>CrossWordBench: Evaluating the Reasoning Capabilities of LLMs and LVLMs with Controllable Puzzle Generation</h2>
+  <p class="soft">Second Conference on Language Modeling (COLM), 2025
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Chengsong Huang</span>, <span>Langlin Huang</span>, <span>Bill Yuchen Lin</span>, <span>William W. Cohen</span>, <span>Haohan Wang</span>, <span>Jiaxin Huang</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2504.00043" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2504.00043" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://github.com/SeanLeng1/CrossWordBench" target="_blank" rel="noopener">Code</a></li><li><a href="https://huggingface.co/datasets/HINT-lab/CrossWordBench" target="_blank" rel="noopener">Data</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2504.00043.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      
-      
-      <a href="https://github.com/SeanLeng1/CrossWordBench" target="_blank" rel="noopener">Code</a>
-      <a href="https://huggingface.co/datasets/HINT-lab/CrossWordBench" target="_blank" rel="noopener">Data</a>
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/iclr25-poster.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2410.09724.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Taming Overconfidence in LLMs: Reward Calibration in RLHF PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2024tamingoverconfidencellmsreward" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2024tamingoverconfidencellmsreward.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>ICLR</strong> <span>2025</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">ICLR</span>
-      
-      <span class="paper-card__year">2025</span>
-    </div>
+<h3><a href="https://arxiv.org/pdf/2410.09724" target="_blank" rel="noopener" data-open="">Taming Overconfidence in LLMs: Reward Calibration in RLHF</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Chengsong Huang</span>, <span>Banghua Zhu</span>, <span>Jiaxin Huang</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2410.09724" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2410.09724" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=l0tg0jzsdL" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://github.com/SeanLeng1/Reward-Calibration" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/pdf/2410.09724.pdf" target="_blank" rel="noopener">Taming Overconfidence in LLMs: Reward Calibration in RLHF</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Chengsong Huang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Banghua Zhu</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiaxin Huang</span>
-      
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2410.09724"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2024tamingoverconfidencellmsreward.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/iclr25-poster.webp" data-large="/images/generated/w2000/iclr25-poster.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>ICLR</strong> <span>2025</span></p>
 
-    <p class="paper-card__venue">
-      
-        International Conference on Learning Representations (ICLR)
-      
-    </p>
+  <h2>Taming Overconfidence in LLMs: Reward Calibration in RLHF</h2>
+  <p class="soft">International Conference on Learning Representations (ICLR), 2025
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Chengsong Huang</span>, <span>Banghua Zhu</span>, <span>Jiaxin Huang</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2410.09724" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2410.09724" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=l0tg0jzsdL" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://github.com/SeanLeng1/Reward-Calibration" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2410.09724.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      
-      <a href="https://openreview.net/forum?id=l0tg0jzsdL" target="_blank" rel="noopener">OpenReview</a>
-      <a href="https://github.com/SeanLeng1/Reward-Calibration" target="_blank" rel="noopener">Code</a>
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li></ol>
-        </div>
-      </section>
-    
-      <section class="publication-year" id="year-2024" data-publication-year="2024">
-        <div class="publication-year__header" data-reveal="">
-          <span>2024</span>
-        </div>
-        <div class="paper-grid">
-          <ol class="bibliography"><li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/poster_s2ft-1.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2412.06289.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="S2FT: Efficient, Scalable and Generalizable LLM Fine-tuning by Structured Sparsity PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<h2 class="bibliography">2024</h2>
+<ol class="bibliography"><li><article class="card" data-paper="" data-key="yang2024sft" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/yang2024sft.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--conference"><strong>NeurIPS</strong> <span>2024</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">NeurIPS</span>
-      
-      <span class="paper-card__year">2024</span>
-    </div>
+<h3><a href="https://arxiv.org/pdf/2412.06289" target="_blank" rel="noopener" data-open="">S2FT: Efficient, Scalable and Generalizable LLM Fine-tuning by Structured Sparsity</a></h3>
+<p class="card__authors"><span>Xinyu Yang</span>, <strong>Jixuan Leng</strong>, <span>Geyang Guo</span> <span class="soft">and 5 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2412.06289" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2412.06289" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=lEUle8S4xQ" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://infini-ai-lab.github.io/S2FT-Page/" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/pdf/2412.06289.pdf" target="_blank" rel="noopener">S2FT: Efficient, Scalable and Generalizable LLM Fine-tuning by Structured Sparsity</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author">Xinyu Yang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Geyang Guo</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiawei Zhao</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Ryumei Nakada</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Linjun Zhang</span>
-      
-        
-          
-      
-        <span class="paper-card__more">+2 more</span>
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2412.06289"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/yang2024sft.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/poster_s2ft-1.webp" data-large="/images/generated/w2000/poster_s2ft-1.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--conference"><strong>NeurIPS</strong> <span>2024</span></p>
 
-    <p class="paper-card__venue">
-      
-        Conference on Neural Information Processing Systems (NeurIPS)
-      
-    </p>
+  <h2>S2FT: Efficient, Scalable and Generalizable LLM Fine-tuning by Structured Sparsity</h2>
+  <p class="soft">Conference on Neural Information Processing Systems (NeurIPS), 2024
+</p>
+  <p><span>Xinyu Yang</span>, <strong>Jixuan Leng</strong>, <span>Geyang Guo</span>, <span>Jiawei Zhao</span>, <span>Ryumei Nakada</span>, <span>Linjun Zhang</span>, <span>Huaxiu Yao</span>, <span>Beidi Chen</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2412.06289" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2412.06289" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=lEUle8S4xQ" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://infini-ai-lab.github.io/S2FT-Page/" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2412.06289.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      
-      <a href="https://openreview.net/forum?id=lEUle8S4xQ" target="_blank" rel="noopener">OpenReview</a>
-      <a href="https://infini-ai-lab.github.io/S2FT-Page/" target="_blank" rel="noopener">Code</a>
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/urosam.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="/images/paper_preview/leng-et-al-2024-development-of-urosam-a-machine-learning-model-to-automatically-identify-kidney-stone-composition-from.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Development of UroSAM: A Machine Learning Model to Automatically Identify Kidney Stone Composition from Endoscopic Video PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2024development" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2024development.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--journal"><strong>J.Endourol.</strong> <span>2024</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">J.Endourol.</span>
-      
-      <span class="paper-card__year">2024</span>
-    </div>
+<h3><a href="https://doi.org/10.1089/end.2023.0740" target="_blank" rel="noopener" data-open="">Development of UroSAM: A Machine Learning Model to Automatically Identify Kidney Stone Composition from Endoscopic Video</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Junfei Liu</span>, <span>Galen Cheng</span> <span class="soft">and 4 more</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="/images/paper_preview/leng-et-al-2024-development-of-urosam-a-machine-learning-model-to-automatically-identify-kidney-stone-composition-from.pdf" target="_blank" rel="noopener">PDF</a></li><li><a href="https://doi.org/10.1089/end.2023.0740" target="_blank" rel="noopener">Website</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://doi.org/10.1089/end.2023.0740" target="_blank" rel="noopener">Development of UroSAM: A Machine Learning Model to Automatically Identify Kidney Stone Composition from Endoscopic Video</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Junfei Liu</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Galen Cheng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Haohan Wang</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Scott Quarrier</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Jiebo Luo</span>
-      
-        
-          
-      
-        <span class="paper-card__more">+1 more</span>
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="/images/paper_preview/leng-et-al-2024-development-of-urosam-a-machine-learning-model-to-automatically-identify-kidney-stone-composition-from.pdf"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2024development.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/urosam.webp" data-large="/images/generated/w2000/urosam.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--journal"><strong>J.Endourol.</strong> <span>2024</span></p>
 
-    <p class="paper-card__venue">
-      
-        Journal of Endourology
-      
-    </p>
+  <h2>Development of UroSAM: A Machine Learning Model to Automatically Identify Kidney Stone Composition from Endoscopic Video</h2>
+  <p class="soft">Journal of Endourology, 2024. PMID: 38753704
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Junfei Liu</span>, <span>Galen Cheng</span>, <span>Haohan Wang</span>, <span>Scott Quarrier</span>, <span>Jiebo Luo</span>, <span>Rajat Jain</span></p>
+  <p>Introduction: Chemical composition analysis is important in prevention counseling for kidney stone disease. Advances in laser technology have made dusting techniques more prevalent, but this offers no consistent way to collect enough material to send for chemical analysis, leading many to forgo this test. We developed a novel machine learning (ML) model to effectively assess stone composition based on intraoperative endoscopic video data. Methods: Two endourologists performed ureteroscopy for kidney stones â‰¥ 10 mm. Representative videos were recorded intraoperatively. Individual frames were extracted from the videos, and the stone was outlined by human tracing. An ML model, UroSAM, was built and trained to automatically identify kidney stones in the images and predict the majority stone composition as follows: calcium oxalate monohydrate (COM), dihydrate (COD), calcium phosphate (CAP), or uric acid (UA). UroSAM was built on top of the publicly available Segment Anything Model (SAM) and incorporated a U-Net convolutional neural network (CNN). Discussion: A total of 78 ureteroscopy videos were collected; 50 were used for the model after exclusions (32 COM, 8 COD, 8 CAP, 2 UA). The ML model segmented the images with 94.77% precision. Dice coefficient (0.9135) and Intersection over Union (0.8496) confirmed good segmentation performance of the ML model. A video-wise evaluation demonstrated 60% correct classification of stone composition. Subgroup analysis showed correct classification in 84.4% of COM videos. A post hoc adaptive threshold technique was used to mitigate biasing of the model toward COM because of data imbalance; this improved the overall correct classification to 62% while improving the classification of COD, CAP, and UA videos. Conclusions: This study demonstrates the effective development of UroSAM, an ML model that precisely identifies kidney stones from natural endoscopic video data. More high-quality video data will improve the performance of the model in classifying the majority stone composition.</p>
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="/images/paper_preview/leng-et-al-2024-development-of-urosam-a-machine-learning-model-to-automatically-identify-kidney-stone-composition-from.pdf" target="_blank" rel="noopener">PDF</a></li><li><a href="https://doi.org/10.1089/end.2023.0740" target="_blank" rel="noopener">Website</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="/images/paper_preview/leng-et-al-2024-development-of-urosam-a-machine-learning-model-to-automatically-identify-kidney-stone-composition-from.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      <a href="https://doi.org/10.1089/end.2023.0740" target="_blank" rel="noopener">Website</a>
-      
-      
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li>
-<li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="paper-card">
-  <div class="paper-card__media">
-    <div class="paper-card__ambient" style="background-image: url('/images/preview/choosing-wisely.png');"></div>
-    <div class="paper-card__stage">
-      <div class="paper-card__viewport">
-        
-          <div class="paper-card__document-shell">
-            <iframe class="paper-card__document" data-src="https://arxiv.org/pdf/2311.15145.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH&amp;zoom=page-width" title="Choosing Wisely and Learning Deeply: Selective Cross-Modality Distillation via CLIP for Domain Generalization PDF preview" loading="lazy"></iframe>
-          </div>
-        
-      </div>
-    </div>
+<li><article class="card" data-paper="" data-key="leng2024choosing" data-glass="" data-rim="16" data-depth="42">
+  <div class="card__page"><img src="/images/generated/pages/leng2024choosing.webp" alt="" loading="lazy" decoding="async" /><button class="card__open" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></button>
   </div>
+  <p class="venue venue--journal"><strong>TMLR</strong> <span>2024</span></p>
 
-  <div class="paper-card__body">
-    <div class="paper-card__meta">
-      
-        <span class="paper-card__pill">TMLR</span>
-      
-      <span class="paper-card__year">2024</span>
-    </div>
+<h3><a href="https://arxiv.org/pdf/2311.15145" target="_blank" rel="noopener" data-open="">Choosing Wisely and Learning Deeply: Selective Cross-Modality Distillation via CLIP for Domain Generalization</a></h3>
+<p class="card__authors"><strong>Jixuan Leng</strong>, <span>Yijiang Li</span>, <span>Haohan Wang</span></p>
+<ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2311.15145" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2311.15145" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=4KLwep6mA1" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://github.com/SeanLeng1/SCMD" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <h3 class="paper-card__title">
-      
-        <a href="https://arxiv.org/pdf/2311.15145.pdf" target="_blank" rel="noopener">Choosing Wisely and Learning Deeply: Selective Cross-Modality Distillation via CLIP for Domain Generalization</a>
-      
-    </h3>
 
-    <p class="paper-card__authors">
-      
-        
-        
-        
-        <span class="paper-card__author paper-card__author--self">Jixuan Leng</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Yijiang Li</span>, 
-      
-        
-        
-        
-        <span class="paper-card__author">Haohan Wang</span>
-      
-      
-    </p>
+  <template>
+  <div class="paper__sleeve" data-pdf="https://arxiv.org/pdf/2311.15145"><div class="paper__reader"><button class="paper__page" type="button" aria-label="Read the paper"><img src="/images/generated/pages/leng2024choosing.webp" alt="First page of the paper" /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4H16v4.5M16 4l-5.2 5.2M8.5 16H4v-4.5M4 16l5.2-5.2" /></svg></i></button></div><button class="paper__front" type="button" aria-label="Read the paper"><img src="/images/generated/w900/choosing-wisely.webp" data-large="/images/generated/w2000/choosing-wisely.webp" alt="Figure from the paper" /><b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5" /></svg>Figure</b></button></div>
+  <div class="paper__text" tabindex="-1">
+  <p class="venue venue--journal"><strong>TMLR</strong> <span>2024</span></p>
 
-    <p class="paper-card__venue">
-      
-        Transactions on Machine Learning Research (TMLR)
-      
-    </p>
+  <h2>Choosing Wisely and Learning Deeply: Selective Cross-Modality Distillation via CLIP for Domain Generalization</h2>
+  <p class="soft">Transactions on Machine Learning Research (TMLR), 2024
+</p>
+  <p><strong>Jixuan Leng</strong>, <span>Yijiang Li</span>, <span>Haohan Wang</span></p>
+  
+  <ul class="pub-actions" aria-label="Links for this paper"><li><a href="https://arxiv.org/pdf/2311.15145" target="_blank" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2311.15145" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://openreview.net/forum?id=4KLwep6mA1" target="_blank" rel="noopener">OpenReview</a></li><li><a href="https://github.com/SeanLeng1/SCMD" target="_blank" rel="noopener">Code</a></li></ul>
 
-    <div class="paper-card__actions">
-      <a href="https://arxiv.org/pdf/2311.15145.pdf" target="_blank" rel="noopener">PDF</a>
-      
-      
-      <a href="https://openreview.net/forum?id=4KLwep6mA1" target="_blank" rel="noopener">OpenReview</a>
-      <a href="https://github.com/SeanLeng1/SCMD" target="_blank" rel="noopener">Code</a>
-      
-    </div>
-  </div>
+</div>
+
+</template>
+
 </article>
 </li></ol>
-        </div>
-      </section>
-    
   </div>
-</section>
+</div>
 
     </main>
 
-    <div class="modal" id="wechat-modal" hidden aria-hidden="true">
-      <div class="modal__scrim" data-modal-close></div>
-      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title" tabindex="-1">
-        <button class="modal__close" type="button" data-modal-close aria-label="Close dialog">Close</button>
-        <p class="modal__eyebrow">WeChat</p>
-        <h2 id="wechat-modal-title">Scan to connect</h2>
-        <img src="/images/wechat_public_account.jpg" alt="WeChat QR code for Jixuan Leng">
-      </div>
-    </div>
-
-    <div class="modal modal--preview" id="publication-preview-modal" hidden aria-hidden="true">
-      <div class="modal__scrim" data-modal-close></div>
-      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="publication-preview-title" tabindex="-1">
-        <button class="modal__close" type="button" data-modal-close aria-label="Close dialog">Close</button>
-        <h2 id="publication-preview-title" data-preview-modal-title>Publication Preview</h2>
-        <img src="" alt="" data-preview-modal-image>
-      </div>
-    </div>
+    <div class="tip" data-globe-tip aria-hidden="true"></div>
 
     
-      <div class="site-lyrics" data-lyrics hidden aria-live="polite">
-        <div class="site-lyrics__stack">
-          <p class="site-lyrics__line" data-lyrics-line></p>
-          <p class="site-lyrics__line site-lyrics__line--next" data-lyrics-next></p>
-        </div>
-        <button class="site-lyrics__close" type="button" data-lyrics-close aria-label="Hide floating lyrics">×</button>
+      <div class="popover popover--qr" id="wechat" popover data-qr>
+        <div class="qr"><canvas width="1" height="1" aria-hidden="true"></canvas><img src="/images/wechat_public_account.jpg" alt="WeChat QR code for Jixuan Leng" loading="lazy"></div>
+        <p class="by-mouse">Scan with WeChat</p>
+        <p class="by-touch">Press and hold the code to open it</p>
       </div>
     
 
-    <script src="/assets/js/site.js?v=39"></script>
-    <script src="/assets/js/world-coast.js?v=39"></script>
-    <script src="/assets/js/effects.js?v=39"></script>
+    <dialog class="paper" data-paper-window data-glass data-rim="30" data-depth="70" data-tint="0.74" aria-label="Paper">
+      <div class="paper__body" data-paper-body></div>
+      <button class="paper__close" type="button" data-paper-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      <div class="paper__steps" data-paper-steps>
+        <button type="button" data-paper-step="-1" aria-label="Previous paper"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg></button>
+        <span data-paper-count></span>
+        <button type="button" data-paper-step="1" aria-label="Next paper"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></button>
+      </div>
+    </dialog>
+
+    <div class="music" data-music data-state="off" data-view="now" data-title="Curated Listening" data-server="netease" data-type="playlist" data-id="602810440" data-api="https://visitor-globe.jixuanleng.workers.dev/meting?server=:server&type=:type&id=:id&limit=12&auth=:auth&r=:r" data-volume="0.10" data-autoplay="false">
+  <svg hidden>
+    <symbol id="m-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6c0-1 1.1-1.6 1.9-1.1l9.6 6.3c.8.5.8 1.8 0 2.3l-9.6 6.4c-.8.5-1.9 0-1.9-1.1z"/></symbol>
+    <symbol id="m-pause" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4" height="14" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="m-next" viewBox="0 0 24 24"><path fill="currentColor" d="M5 7c0-.9 1-1.4 1.7-.9l7.8 5c.6.4.6 1.4 0 1.8l-7.8 5c-.7.5-1.7 0-1.7-.9z"/><rect x="16.6" y="6" width="2.6" height="12" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="m-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M19 7c0-.9-1-1.4-1.7-.9l-7.8 5c-.6.4-.6 1.4 0 1.8l7.8 5c.7.5 1.7 0 1.7-.9z"/><rect x="4.8" y="6" width="2.6" height="12" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="m-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-down" viewBox="0 0 24 24"><path d="M6.5 9.8l5.5 5.4 5.5-5.4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-volume" viewBox="0 0 24 24"><path d="M5 9.7h2.6L12 6.2v11.6l-4.4-3.5H5z" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><path d="M15.3 9.3c1.5 1.5 1.5 3.9 0 5.4M17.8 7c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="m-lyrics" viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h9M5 16.5h11.5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-list" viewBox="0 0 24 24"><rect x="4" y="8.6" width="11.6" height="11.6" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 5.2h8.6a2.4 2.4 0 012.4 2.4v8.2" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="m-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.6" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3L19 19" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="m-out" viewBox="0 0 24 24"><path d="M8 16l8-8M9.6 8H16v6.4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-after" viewBox="0 0 24 24"><path d="M5 7h14M5 12h6M5 17h6M14.5 14.5l3 2.5-3 2.5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-done" viewBox="0 0 24 24"><path d="M6 12.6l4 3.9 8-8.6" stroke="currentColor" stroke-width="2.2"/></symbol>
+  </svg>
+
+  <div class="sleeves" role="listbox" aria-label="Up next" tabindex="0"></div>
+
+  <section class="deck" id="deck" aria-label="Music player">
+    <i class="deck-shadow"></i>
+    <div class="slab"><i class="tint"></i><i class="tint"></i><i class="milk"></i><svg class="edges" aria-hidden="true"><path/><path/><path/><path/></svg></div>
+
+    <header class="deck__head">
+      <i class="grab" aria-hidden="true"></i>
+      <button class="ib down" type="button" data-act="rest" aria-label="Make the player small"><svg><use href="#m-down"/></svg></button>
+      <button class="ib shut" type="button" data-act="off" aria-label="Close the player"><svg><use href="#m-close"/></svg></button>
+    </header>
+
+    <div class="now">
+      <div class="meta"><h2></h2><p></p></div>
+      <div class="lyr"><ol></ol></div>
+    </div>
+
+    <div class="songs" aria-label="Playlist">
+      <label class="search"><svg><use href="#m-find"/></svg><input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search the playlist" aria-label="Search the playlist"><button class="clear" type="button" aria-label="Clear the search"><svg><use href="#m-close"/></svg></button></label>
+      <div class="songs__list" tabindex="-1"><div class="songs__bed"></div></div>
+      <p class="songs__none" role="status"></p>
+      <p class="read"><time></time><em class="rate"></em></p>
+    </div>
+
+    <div class="deck__keys">
+      <button class="ib big" type="button" data-act="previous" aria-label="Previous song"><svg><use href="#m-prev"/></svg></button>
+      <button class="play" type="button" data-act="play" aria-label="Play"><svg class="a"><use href="#m-play"/></svg><svg class="b"><use href="#m-pause"/></svg></button>
+      <button class="ib big" type="button" data-act="next" aria-label="Next song"><svg><use href="#m-next"/></svg></button>
+      <div class="tools">
+        <button class="ib vol" type="button" data-act="volume" aria-label="Volume" aria-expanded="false"><svg><use href="#m-volume"/></svg></button>
+        <div class="fader"><input type="range" min="0" max="100" step="any" aria-label="Volume"></div>
+        <button class="ib tog lyrb" type="button" data-act="lyrics" aria-label="Lyrics" aria-pressed="true"><svg><use href="#m-lyrics"/></svg></button>
+        <button class="ib tog lstb" type="button" data-act="list" aria-label="Playlist" aria-pressed="false"><svg><use href="#m-list"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="slip">
+    <i class="slip-shadow"></i>
+    <div class="slab"><i class="tint"></i><i class="tint"></i></div>
+    <button class="stxt" type="button" data-act="open" aria-label="Open the player">
+      <span class="s1"><b class="fit"><i></i></b><em class="rate"></em></span>
+      <span class="s2"></span>
+    </button>
+    <button class="retry" type="button" data-act="retry">Try again</button>
+    <button class="ib sp" type="button" data-act="play" aria-label="Play"><svg class="a"><use href="#m-play"/></svg><svg class="b"><use href="#m-pause"/></svg></button>
+    <button class="ib sn" type="button" data-act="next" aria-label="Next song"><svg><use href="#m-next"/></svg></button>
+    <button class="ib sx" type="button" data-act="off" aria-label="Close the player"><svg><use href="#m-close"/></svg></button>
+  </div>
+
+  <div class="disc">
+    <i class="cast"></i>
+    <i class="bed"></i>
+    <div class="ring big"><i class="track"></i><b class="h r"><i></i></b><b class="h l"><i></i></b><span class="bead"><i></i></span></div>
+    <div class="ring small"><i class="track"></i><b class="h r"><i></i></b><b class="h l"><i></i></b><span class="bead"><i></i></span></div>
+    <i class="sweep"></i>
+    <div class="plates"></div>
+    <div class="hub"></div>
+    <div class="dial" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+  </div>
+
+  <div class="chip" aria-hidden="true"><b></b><span></span></div>
+</div>
+
+
+    
+    <script src="/assets/js/beat.js?v=1798446397"></script>
+    <script src="/assets/js/overlay.js?v=1798446397"></script>
+    <script src="/assets/js/reader.js?v=1798446397"></script>
+    <script src="/assets/js/qr.js?v=1798446397"></script>
+    <script src="/assets/js/bar.js?v=1798446397"></script>
+    <script src="/assets/js/site.js?v=1798446397"></script>
+    <script src="/assets/js/world-coast.js?v=1798446397"></script>
+    <script src="/assets/js/glass.js?v=1798446397"></script>
+    <script src="/assets/js/globe.js?v=1798446397"></script>
+    <script src="/assets/js/motion.js?v=1798446397"></script>
+    <script src="/assets/js/music.js?v=1798446397"></script>
+    
   </body>
 </html>
