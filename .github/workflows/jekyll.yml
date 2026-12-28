@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04 # not "latest": that changes by itself, and Ruby 2.7 is old
 
     environment:
       name: github-pages  
@@ -20,16 +20,10 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v2
 
-    - name: Update apt-get package list
-      run: sudo apt-get update
-
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: '2.7' 
-
-    - name: Install ImageMagick
-      run: sudo apt-get install --fix-missing libmagickwand-dev
 
     - name: Cache Ruby Gems
       uses: actions/cache@v3
